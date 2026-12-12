@@ -379,7 +379,7 @@ PRODUCTS.forEach(function(p){
    '<div class="body"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
    '<div class="price">৳'+p.price+'<s>৳'+p.old+'</s></div>'+
    '<div class="sizes">'+SIZES.map(function(s){return '<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===32?'sel':'')+'">'+s+'</button>';}).join('')+'</div>'+
-   '<button class="add" onclick="addToCart('+p.id+')">Add to cart</button></div>';
+   '<button class="add" data-add="'+p.id+'">Add to cart</button></div>';
   grid.appendChild(card);
 });
 grid.addEventListener('click',function(e){
@@ -593,6 +593,13 @@ renderCart();
     document.getElementById('shipMsg').textContent=total>=goal?'🎉 Free delivery unlocked!':'Add ৳'+(goal-total)+' more for FREE delivery';
   };
   renderCart();
+
+  // robust button delegation (add to cart, sizes) + open cart on add
+  document.addEventListener('click',function(e){
+    var add=e.target.closest('[data-add]');
+    if(add){addToCart(+add.dataset.add);toggleCart(true);}
+  });
+  window.addToCart=addToCart;window.toggleCart=toggleCart;window.changeQty=changeQty;
 </script>
 </body>
 </html>
