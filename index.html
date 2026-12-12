@@ -130,6 +130,9 @@
   .modal table{width:100%;border-collapse:collapse;margin-top:16px}
   .modal th,.modal td{border:1px solid var(--soft);padding:10px;text-align:center}
   .modal th{background:#eff6ff}
+
+  .card img,.card h3{cursor:pointer}
+  @media(max-width:640px){#detailGrid{grid-template-columns:1fr!important}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,15 +164,24 @@
     <span>Slim Fit ✦ Baggy ✦ Black Stretch ✦ Cash on Delivery ✦ Easy Exchange ✦ Premium Denim ✦</span>
   </div></div>
 
+  <section style="padding-bottom:0">
+    <div class="newsletter reveal" style="background:linear-gradient(120deg,#0c2d4d,#1d6ff2,#38bdf8)">
+      <h2>❄️ Winter Offer</h2>
+      <p>Hoodies &amp; puffer jackets up to 30% off — cash on delivery, easy size exchange.</p>
+      <button onclick="filterWinter()">Shop winter collection</button>
+    </div>
+  </section>
   <section id="shop">
     <h2 class="reveal">Shop the collection</h2>
     <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Search jeans... (slim, baggy, black)">
+      <input id="search" type="search" placeholder="Search products... (jeans, t-shirt, hoodie, jacket)">
       <button class="chip sel" data-f="all">All</button>
       <button class="chip" data-f="slim">Slim</button>
       <button class="chip" data-f="baggy">Baggy</button>
       <button class="chip" data-f="black">Black</button>
+      <button class="chip" data-f="t-shirt">T-Shirt</button>
+      <button class="chip" data-f="winter">Winter</button>
       <button class="chip" onclick="document.getElementById('sizeModal').classList.add('open')">Size chart</button>
     </div>
     <div class="grid" id="products"></div>
@@ -254,6 +266,30 @@
   <tr><td>36</td><td>36"</td><td>42"</td></tr></table>
   <button class="add" style="margin-top:20px" onclick="document.getElementById('sizeModal').classList.remove('open')">Close</button></div>
 </div>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="box" style="max-width:760px;padding:0;overflow:hidden">
+    <div style="display:grid;grid-template-columns:1fr 1fr" id="detailGrid">
+      <img id="dImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;min-height:340px">
+      <div style="padding:28px">
+        <span class="tag" id="dTag"></span>
+        <h2 id="dName" style="font-size:1.6rem"></h2>
+        <div class="stars" id="dStars"></div>
+        <p id="dDesc" style="color:var(--muted);line-height:1.65;margin-bottom:14px"></p>
+        <div class="price" id="dPrice"></div>
+        <p style="margin:16px 0 8px;font-weight:800">Select size</p>
+        <div class="sizes" id="dSizes"></div>
+        <ul style="color:var(--muted);line-height:1.9;padding-left:18px;margin:14px 0">
+          <li>Cash on delivery all over Bangladesh</li>
+          <li>Delivery: Dhaka 1–2 days, outside 2–4 days</li>
+          <li>Free size exchange within 7 days</li>
+        </ul>
+        <button class="add" id="dAdd">Add to cart</button>
+        <button class="chip" style="width:100%;margin-top:10px" onclick="document.getElementById('detailModal').classList.remove('open')">Continue shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast">Added to cart</div>
 
 <script>
@@ -263,7 +299,13 @@ var PRODUCTS=[
  {id:3,name:'Black Stretch Skinny',desc:'Jet black stretch denim that goes with everything.',price:1190,old:1490,img:'assets/black.jpg',tag:'New'},
  {id:4,name:'Slim Fit Stone Wash',desc:'Slim fit with a soft stone-washed finish for a casual look.',price:1240,old:1590,img:'assets/slim.jpg',tag:'Popular',filter:'brightness(1.25) saturate(.75)'},
  {id:5,name:'Baggy Charcoal',desc:'Baggy fit in washed charcoal grey. Bold and comfortable.',price:1440,old:1840,img:'assets/baggy.jpg',tag:'Limited',filter:'grayscale(.85) brightness(.8)'},
- {id:6,name:'Black Straight Fit',desc:'Straight-leg black denim, clean and versatile for any outfit.',price:1340,old:1740,img:'assets/black.jpg',tag:'Classic',filter:'brightness(1.35)'}
+ {id:6,name:'Black Straight Fit',desc:'Straight-leg black denim, clean and versatile for any outfit.',price:1340,old:1740,img:'assets/black.jpg',tag:'Classic',filter:'brightness(1.35)'},
+ {id:7,name:'Drop Shoulder T-Shirt',desc:'Oversized drop shoulder tee in sage green. 220 GSM premium cotton.',price:590,old:790,img:'assets/tee-drop.jpg',tag:'Trending'},
+ {id:8,name:'Boxy Fit T-Shirt',desc:'Boxy fit white tee with heavy fabric and clean minimal look.',price:550,old:750,img:'assets/tee-boxy.jpg',tag:'New'},
+ {id:9,name:'Drop Shoulder Tee — Black',desc:'Drop shoulder oversized tee in washed black. Street style essential.',price:620,old:820,img:'assets/tee-drop.jpg',tag:'Popular',filter:'grayscale(.9) brightness(.55)'},
+ {id:10,name:'Winter Hoodie — Navy',desc:'Cozy fleece-lined winter hoodie in navy blue. Warm and soft.',price:990,old:1390,img:'assets/hoodie.jpg',tag:'Winter offer'},
+ {id:11,name:'Winter Puffer Jacket',desc:'Warm puffer jacket for cold days. Lightweight, windproof shell.',price:1890,old:2590,img:'assets/jacket.jpg',tag:'Winter offer'},
+ {id:12,name:'Winter Hoodie — Maroon',desc:'Fleece winter hoodie in deep maroon with kangaroo pocket.',price:1050,old:1450,img:'assets/hoodie.jpg',tag:'Winter',filter:'hue-rotate(120deg) saturate(1.4)'}
 ];
 var SIZES=[28,30,32,34,36];
 var selected={},cart=[];
@@ -354,6 +396,41 @@ renderCart();
   }
   function subscribe(e){e.preventDefault();showToast('Subscribed! Offers coming soon 🎉');e.target.reset();return false;}
   addEventListener('scroll',function(){document.getElementById('toTop').classList.toggle('show',scrollY>600);},{passive:true});
+
+  // product details modal
+  var detailId=null;
+  function openDetails(id){
+    var p=PRODUCTS.find(function(x){return x.id===id;});detailId=id;
+    var img=document.getElementById('dImg');img.src=p.img;img.style.filter=p.filter||'';
+    document.getElementById('dTag').textContent=p.tag;
+    document.getElementById('dName').textContent=p.name;
+    document.getElementById('dStars').textContent='★★★★★ '+(4.6+(id%4)*0.1).toFixed(1)+' • In stock';
+    document.getElementById('dDesc').textContent=p.desc;
+    document.getElementById('dPrice').innerHTML='৳'+p.price+'<s>৳'+p.old+'</s>';
+    document.getElementById('dSizes').innerHTML=SIZES.map(function(s){
+      return '<button data-s="'+s+'" class="'+(s===selected[id]?'sel':'')+'">'+s+'</button>';}).join('');
+    document.getElementById('detailModal').classList.add('open');
+  }
+  document.getElementById('dSizes').addEventListener('click',function(e){
+    if(e.target.tagName!=='BUTTON')return;
+    selected[detailId]=+e.target.dataset.s;
+    this.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b===e.target);});
+  });
+  document.getElementById('dAdd').onclick=function(){
+    addToCart(detailId);
+    document.getElementById('detailModal').classList.remove('open');
+    toggleCart(true);
+  };
+  document.querySelectorAll('#products .card').forEach(function(card,i){
+    var id=PRODUCTS[i].id;
+    card.querySelector('img').onclick=function(){openDetails(id);};
+    card.querySelector('h3').onclick=function(){openDetails(id);};
+  });
+  function filterWinter(){
+    document.querySelectorAll('.chip[data-f]').forEach(function(c){c.classList.toggle('sel',c.dataset.f==='winter');});
+    activeFilter='winter';applyFilter();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }
 </script>
 </body>
 </html>
