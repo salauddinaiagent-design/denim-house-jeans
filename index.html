@@ -143,6 +143,7 @@
     <div class="brand">DENIM <span>HOUSE</span></div>
     <div class="menu">
       <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#order">How to order</a>
+      <button class="chip" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('search').focus();},600)">🔍</button>
       <button class="cart-btn" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
     </div>
   </nav></div>
@@ -175,7 +176,7 @@
     <h2 class="reveal">Shop the collection</h2>
     <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Search products... (jeans, t-shirt, hoodie, jacket)">
+      <input id="search" type="search" placeholder="Search products... (jeans, t-shirt, hoodie, jacket)"><button class="cart-btn" onclick="applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🔍 Search</button>
       <button class="chip sel" data-f="all">All</button>
       <button class="chip" data-f="slim">Slim</button>
       <button class="chip" data-f="baggy">Baggy</button>
@@ -305,7 +306,15 @@ var PRODUCTS=[
  {id:9,name:'Drop Shoulder Tee — Black',desc:'Drop shoulder oversized tee in washed black. Street style essential.',price:620,old:820,img:'assets/tee-drop.jpg',tag:'Popular',filter:'grayscale(.9) brightness(.55)'},
  {id:10,name:'Winter Hoodie — Navy',desc:'Cozy fleece-lined winter hoodie in navy blue. Warm and soft.',price:990,old:1390,img:'assets/hoodie.jpg',tag:'Winter offer'},
  {id:11,name:'Winter Puffer Jacket',desc:'Warm puffer jacket for cold days. Lightweight, windproof shell.',price:1890,old:2590,img:'assets/jacket.jpg',tag:'Winter offer'},
- {id:12,name:'Winter Hoodie — Maroon',desc:'Fleece winter hoodie in deep maroon with kangaroo pocket.',price:1050,old:1450,img:'assets/hoodie.jpg',tag:'Winter',filter:'hue-rotate(120deg) saturate(1.4)'}
+ {id:12,name:'Winter Hoodie — Maroon',desc:'Fleece winter hoodie in deep maroon with kangaroo pocket.',price:1050,old:1450,img:'assets/hoodie.jpg',tag:'Winter',filter:'hue-rotate(120deg) saturate(1.4)'},
+ {id:13,name:'Premium Polo Shirt',desc:'Olive green pique polo with breathable fabric. Smart casual look.',price:750,old:990,img:'assets/polo.jpg',tag:'New'},
+ {id:14,name:'Casual Check Shirt',desc:'Red-blue check casual shirt, soft cotton, perfect for everyday.',price:890,old:1190,img:'assets/shirt.jpg',tag:'Popular'},
+ {id:15,name:'Winter Knit Sweater',desc:'Cream knit sweater, warm and soft for winter days.',price:1150,old:1550,img:'assets/sweater.jpg',tag:'Winter offer'},
+ {id:16,name:'Cargo Pants — Khaki',desc:'Six-pocket cargo pants in khaki. Durable twill fabric.',price:1090,old:1450,img:'assets/cargo.jpg',tag:'Trending'},
+ {id:17,name:'Polo Shirt — Navy',desc:'Classic navy polo, premium collar and perfect fit.',price:790,old:1050,img:'assets/polo.jpg',tag:'Classic',filter:'hue-rotate(90deg) brightness(.8)'},
+ {id:18,name:'Winter Sweater — Grey',desc:'Grey knit winter sweater with ribbed cuffs.',price:1190,old:1590,img:'assets/sweater.jpg',tag:'Winter',filter:'grayscale(.9) brightness(.85)'},
+ {id:19,name:'Cargo Pants — Olive',desc:'Olive cargo pants with adjustable ankle strap.',price:1140,old:1490,img:'assets/cargo.jpg',tag:'New',filter:'hue-rotate(40deg) saturate(1.3)'},
+ {id:20,name:'Check Shirt — Green',desc:'Green check flannel shirt, winter-ready warm fabric.',price:940,old:1250,img:'assets/shirt.jpg',tag:'Winter',filter:'hue-rotate(80deg)'}
 ];
 var SIZES=[28,30,32,34,36];
 var selected={},cart=[];
