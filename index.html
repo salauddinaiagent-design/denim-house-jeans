@@ -187,6 +187,36 @@
   .chatbot .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .chat-close{border:none;background:rgba(255,255,255,.25);color:#fff;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;flex:none}
   @media(max-width:640px){.ai-float{bottom:92px;padding:0 18px}.chatbot{bottom:156px}}
+
+  /* clean minimal theme */
+  body{background:#ffffff}
+  body::before{display:none}
+  header{background:rgba(255,255,255,.96)}
+  header::after{background:var(--soft);animation:none;height:1px}
+  .brand span,h1 .grad,.stat b{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--navy);animation:none}
+  .badge{background:#eff6ff;color:var(--blue);animation:none}
+  .btn,.cart-btn,.add,.search-btn,.checkout,.ai-float{background:var(--navy);animation:none;box-shadow:0 10px 24px rgba(7,26,48,.18)}
+  .btn:hover,.cart-btn:hover,.add:hover,.search-btn:hover{background:var(--blue)}
+  .marquee{background:var(--navy);box-shadow:none}
+  .newsletter{background:var(--navy)!important;box-shadow:none}
+  .newsletter button{color:var(--navy)}
+  .tag{background:#eff6ff;color:var(--blue)}
+  .off-badge{background:var(--pink);box-shadow:none}
+  .menu a:hover{background:#eff6ff;color:var(--navy)}
+  .chip.sel,.chip:hover{background:var(--navy);color:#fff}
+  .searchbox::before{background:var(--soft);animation:none}
+  .searchbox input{box-shadow:none}
+  .popular button{background:#eff6ff;color:var(--blue)}
+  .popular button:hover{background:var(--navy);color:#fff}
+  .card,.feat,.faq details{box-shadow:0 8px 24px rgba(7,26,48,.06);background:#fff}
+  .hero-img{box-shadow:0 20px 44px rgba(7,26,48,.16);animation:none}
+  .messenger-float{animation:none;box-shadow:0 12px 28px rgba(0,106,255,.35)}
+  .chatbot .head{background:var(--navy)}
+  .msg.user{background:var(--navy)}
+  .chat-input button{background:var(--navy)}
+  .shipbar i{background:var(--blue)}
+  .feat .ico{color:var(--blue)}
+  .announce{background:var(--navy)}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
