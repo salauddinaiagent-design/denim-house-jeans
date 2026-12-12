@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DENIM HOUSE — Premium Jeans | Sala Uddin AI Automation Demo Store</title>
+<meta name="description" content="Premium jeans e-commerce demo store built by Sala Uddin AI Automation. Slim, baggy, black stretch denim with cash on delivery.">
+<style>
+  :root{--navy:#071a30;--blue:#1d6ff2;--violet:#7c3aed;--pink:#db2777;--sky:#38bdf8;--muted:#64748b;--soft:#e2e8f0;--bg:#f8fafc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(700px 420px at 12% -5%,rgba(56,189,248,.30),transparent 60%),radial-gradient(800px 480px at 95% 10%,rgba(124,58,237,.25),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(219,39,119,.16),transparent 60%),linear-gradient(180deg,#eff6ff,#f8fafc 40%,#fdf2f8);animation:bgMove 14s ease-in-out infinite alternate}
+  @keyframes bgMove{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(18deg)}}
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--soft)}
+  header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--sky));background-size:200% auto;animation:shimmer 5s linear infinite}
+  @keyframes shimmer{to{background-position:200% center}}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+  .brand{font-size:1.45rem;font-weight:900;letter-spacing:.04em}
+  .brand span{background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .menu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .menu a{text-decoration:none;color:var(--navy);font-weight:700;padding:9px 15px;border-radius:999px;transition:.25s}
+  .menu a:hover{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;transform:translateY(-2px)}
+  .cart-btn{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border:none;font-weight:800;padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 12px 28px rgba(29,111,242,.35);transition:.25s}
+  .cart-btn:hover{transform:translateY(-2px) scale(1.03)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 40px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  .badge{display:inline-block;background:linear-gradient(90deg,#dbeafe,#ede9fe,#fce7f3);color:var(--blue);font-weight:800;padding:8px 16px;border-radius:999px;margin-bottom:20px;animation:floaty 4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+  h1 .grad{background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--sky));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+  .hero p{color:var(--muted);font-size:1.12rem;line-height:1.7;margin-bottom:28px;max-width:520px}
+  .btn{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;text-decoration:none;font-weight:800;padding:15px 30px;border-radius:999px;box-shadow:0 16px 36px rgba(29,111,242,.35);transition:.25s}
+  .btn:hover{transform:translateY(-3px) scale(1.02)}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--soft);box-shadow:none;margin-left:10px}
+  .hero-img{border-radius:28px;overflow:hidden;box-shadow:0 34px 70px rgba(7,26,48,.28);animation:floaty 6s ease-in-out infinite}
+  .hero-img img{width:100%;display:block;aspect-ratio:4/3.4;object-fit:cover}
+  .marquee{overflow:hidden;border-radius:18px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));color:#fff;padding:14px 0;margin:26px 0 10px;box-shadow:0 18px 40px rgba(29,111,242,.25)}
+  .marquee-track{display:flex;gap:48px;width:max-content;animation:marqueeMove 20s linear infinite;font-weight:800;white-space:nowrap}
+  @keyframes marqueeMove{to{transform:translateX(-50%)}}
+  section{padding:52px 0}
+  h2{font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.02em;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .card{background:rgba(255,255,255,.9);border:1px solid var(--soft);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(7,26,48,.08);transition:.35s;transform-style:preserve-3d}
+  .card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(29,111,242,.22)}
+  .card img{width:100%;aspect-ratio:1/.92;object-fit:cover;display:block;transition:.5s}
+  .card:hover img{transform:scale(1.06)}
+  .card .body{padding:20px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.94rem;line-height:1.55;margin-bottom:14px}
+  .price{font-size:1.3rem;font-weight:900}
+  .price s{color:var(--muted);font-size:1rem;font-weight:600;margin-left:8px}
+  .sizes{display:flex;gap:7px;margin:14px 0}
+  .sizes button{border:2px solid var(--soft);background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;transition:.2s}
+  .sizes button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .add{width:100%;border:none;background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;font-weight:800;padding:13px;border-radius:14px;cursor:pointer;transition:.25s}
+  .add:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(29,111,242,.35)}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .feat{background:rgba(255,255,255,.9);border:1px solid var(--soft);border-radius:20px;padding:26px;box-shadow:0 14px 36px rgba(7,26,48,.07);transition:.3s}
+  .feat:hover{transform:translateY(-6px)}
+  .feat .ico{font-size:2rem;margin-bottom:12px}
+  .feat h3{margin-bottom:8px}
+  .feat p{color:var(--muted);line-height:1.6;font-size:.95rem}
+  .drawer{position:fixed;top:0;right:-400px;width:min(380px,92vw);height:100dvh;background:#fff;z-index:60;box-shadow:-24px 0 60px rgba(7,26,48,.25);transition:right .4s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column}
+  .drawer.open{right:0}
+  .drawer header{position:static;padding:20px;display:flex;justify-content:space-between;align-items:center}
+  .drawer .items{flex:1;overflow:auto;padding:8px 20px}
+  .item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--soft);align-items:center}
+  .item img{width:64px;height:64px;object-fit:cover;border-radius:14px}
+  .item b{display:block}
+  .item span{color:var(--muted);font-size:.9rem}
+  .qty{display:flex;gap:8px;align-items:center;margin-left:auto}
+  .qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);background:#fff;font-weight:900;cursor:pointer}
+  .drawer footer{padding:20px;border-top:1px solid var(--soft)}
+  .total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;margin-bottom:16px}
+  .checkout{display:block;text-align:center;background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff;text-decoration:none;font-weight:900;padding:16px;border-radius:16px;box-shadow:0 16px 36px rgba(219,39,119,.35)}
+  .overlay{position:fixed;inset:0;background:rgba(7,26,48,.45);backdrop-filter:blur(3px);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;z-index:70;transition:.4s;box-shadow:0 20px 44px rgba(7,26,48,.4)}
+  .toast.show{transform:translate(-50%,0)}
+  footer.site{padding:44px 0 60px;text-align:center;color:var(--muted)}
+  footer.site b{color:var(--navy)}
+  .reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.25,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <div class="brand">DENIM <span>HOUSE</span></div>
+    <div class="menu">
+      <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#order">How to order</a>
+      <button class="cart-btn" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </nav></div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge">New collection • Cash on delivery</span>
+      <h1>Premium jeans,<br><span class="grad">perfect fit.</span></h1>
+      <p>Slim, baggy and black stretch denim made for everyday comfort. Order in one tap — pay when your parcel arrives, anywhere in Bangladesh.</p>
+      <a class="btn" href="#shop">Shop jeans</a><a class="btn ghost" href="#order">How to order</a>
+    </div>
+    <div class="hero-img"><img src="assets/hero.jpg" alt="Folded premium blue denim jeans"></div>
+  </div>
+
+  <div class="marquee"><div class="marquee-track">
+    <span>Slim Fit ✦ Baggy ✦ Black Stretch ✦ Cash on Delivery ✦ Easy Exchange ✦ Premium Denim ✦</span>
+    <span>Slim Fit ✦ Baggy ✦ Black Stretch ✦ Cash on Delivery ✦ Easy Exchange ✦ Premium Denim ✦</span>
+  </div></div>
+
+  <section id="shop">
+    <h2 class="reveal">Shop the collection</h2>
+    <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section id="why">
+    <h2 class="reveal">Why Denim House</h2>
+    <p class="sub reveal">Quality denim, honest prices, zero hassle.</p>
+    <div class="features">
+      <div class="feat reveal"><div class="ico">🧵</div><h3>Premium fabric</h3><p>Heavy, durable denim with stretch where it matters — built to keep its shape wash after wash.</p></div>
+      <div class="feat reveal"><div class="ico">💵</div><h3>Cash on delivery</h3><p>Pay only when your jeans arrive at your door. No advance payment needed.</p></div>
+      <div class="feat reveal"><div class="ico">🔁</div><h3>Easy size exchange</h3><p>Wrong size? Exchange within 7 days, no questions asked.</p></div>
+      <div class="feat reveal"><div class="ico">🤖</div><h3>Instant replies</h3><p>AI automation answers price, size and delivery questions 24/7 — even at midnight.</p></div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2 class="reveal">How to order</h2>
+    <p class="sub reveal">Three simple steps.</p>
+    <div class="features">
+      <div class="feat reveal"><div class="ico">1️⃣</div><h3>Choose your jeans</h3><p>Select a style and size, then add it to your cart.</p></div>
+      <div class="feat reveal"><div class="ico">2️⃣</div><h3>Confirm on Messenger</h3><p>Tap checkout — your order details open in Messenger. Send your name, address and phone.</p></div>
+      <div class="feat reveal"><div class="ico">3️⃣</div><h3>Pay on delivery</h3><p>Your parcel arrives in 2–4 days. Check it, then pay cash.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <b>DENIM HOUSE</b> — demo e-commerce store built by <b>Sala Uddin AI Automation</b><br>
+    Want a store like this with AI replies, order automation and follow-ups? Message the page.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="drawer">
+  <header><b style="font-size:1.2rem">Your cart</b><button class="cart-btn" onclick="toggleCart(false)">Close</button></header>
+  <div class="items" id="cartItems"><p style="color:var(--muted);padding:20px 0">Your cart is empty.</p></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="cartTotal">৳0</span></div>
+    <a class="checkout" id="checkoutBtn" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Order on Messenger</a>
+  </footer>
+</aside>
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+var PRODUCTS=[
+ {id:1,name:'Slim Fit Dark Blue',desc:'Classic slim fit in deep indigo wash. Stretch denim, all-day comfort.',price:1290,old:1690,img:'assets/slim.jpg',tag:'Best seller'},
+ {id:2,name:'Baggy Light Wash',desc:'Relaxed baggy fit in light vintage wash. Street-style look.',price:1390,old:1790,img:'assets/baggy.jpg',tag:'Trending'},
+ {id:3,name:'Black Stretch Skinny',desc:'Jet black stretch denim that goes with everything.',price:1190,old:1490,img:'assets/black.jpg',tag:'New'},
+ {id:4,name:'Slim Fit Stone Wash',desc:'Slim fit with a soft stone-washed finish for a casual look.',price:1240,old:1590,img:'assets/slim.jpg',tag:'Popular',filter:'brightness(1.25) saturate(.75)'},
+ {id:5,name:'Baggy Charcoal',desc:'Baggy fit in washed charcoal grey. Bold and comfortable.',price:1440,old:1840,img:'assets/baggy.jpg',tag:'Limited',filter:'grayscale(.85) brightness(.8)'},
+ {id:6,name:'Black Straight Fit',desc:'Straight-leg black denim, clean and versatile for any outfit.',price:1340,old:1740,img:'assets/black.jpg',tag:'Classic',filter:'brightness(1.35)'}
+];
+var SIZES=[28,30,32,34,36];
+var selected={},cart=[];
+var grid=document.getElementById('products');
+PRODUCTS.forEach(function(p){
+  selected[p.id]=32;
+  var card=document.createElement('div');card.className='card reveal';
+  card.innerHTML='<img src="'+p.img+'" alt="'+p.name+'" '+(p.filter?'style="filter:'+p.filter+'"':'')+'>'+
+   '<div class="body"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
+   '<div class="price">৳'+p.price+'<s>৳'+p.old+'</s></div>'+
+   '<div class="sizes">'+SIZES.map(function(s){return '<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===32?'sel':'')+'">'+s+'</button>';}).join('')+'</div>'+
+   '<button class="add" onclick="addToCart('+p.id+')">Add to cart</button></div>';
+  grid.appendChild(card);
+});
+grid.addEventListener('click',function(e){
+  if(e.target.tagName!=='BUTTON'||!e.target.dataset.p)return;
+  var pid=e.target.dataset.p;selected[pid]=+e.target.dataset.s;
+  e.target.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b===e.target);});
+});
+function addToCart(id){
+  var p=PRODUCTS.find(function(x){return x.id===id;});
+  var size=selected[id];
+  var found=cart.find(function(i){return i.id===id&&i.size===size;});
+  if(found)found.qty++;else cart.push({id:id,size:size,qty:1});
+  renderCart();showToast(p.name+' (size '+size+') added');
+}
+function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);renderCart();}
+function renderCart(){
+  var box=document.getElementById('cartItems'),total=0,count=0;
+  if(!cart.length){box.innerHTML='<p style="color:var(--muted);padding:20px 0">Your cart is empty.</p>';}
+  else box.innerHTML=cart.map(function(i,idx){
+    var p=PRODUCTS.find(function(x){return x.id===i.id;});
+    total+=p.price*i.qty;count+=i.qty;
+    return '<div class="item"><img src="'+p.img+'" alt=""><div><b>'+p.name+'</b><span>Size '+i.size+' • ৳'+p.price+'</span></div>'+
+     '<div class="qty"><button onclick="changeQty('+idx+',-1)">−</button><b>'+i.qty+'</b><button onclick="changeQty('+idx+',1)">+</button></div></div>';
+  }).join('');
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent='৳'+total;
+}
+function toggleCart(open){
+  document.getElementById('drawer').classList.toggle('open',open);
+  document.getElementById('overlay').classList.toggle('show',open);
+}
+var toastTimer;
+function showToast(msg){
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2200);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+renderCart();
+</script>
+</body>
+</html>
