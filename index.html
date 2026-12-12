@@ -133,6 +133,52 @@
 
   .card img,.card h3{cursor:pointer}
   @media(max-width:640px){#detailGrid{grid-template-columns:1fr!important}}
+
+  .searchbox{position:relative;flex:1;min-width:240px}
+  .searchbox::before{content:'';position:absolute;inset:-3px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--sky));background-size:300% auto;animation:shimmer 4s linear infinite;z-index:0}
+  .searchbox input{position:relative;z-index:1;width:100%;border:none!important;box-shadow:0 14px 34px rgba(29,111,242,.18);padding:16px 52px 16px 24px!important;font-weight:600}
+  .searchbox .clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:none;background:#e2e8f0;font-weight:900;cursor:pointer;display:none}
+  .searchbox .clear.show{display:block}
+  .suggest{position:absolute;left:0;right:0;top:calc(100% + 10px);background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(7,26,48,.28);z-index:40;overflow:hidden;display:none}
+  .suggest.show{display:block;animation:msgIn .25s ease both}
+  .suggest button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:none;background:#fff;padding:12px 16px;cursor:pointer;font-weight:700}
+  .suggest button:hover{background:#eff6ff}
+  .suggest img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+  .suggest small{color:var(--muted);display:block;font-weight:600}
+  .search-btn{background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));background-size:200% auto;animation:shimmer 3.5s linear infinite;color:#fff;border:none;font-weight:900;padding:16px 30px;border-radius:999px;cursor:pointer;box-shadow:0 16px 38px rgba(124,58,237,.4);transition:.25s;font-size:1rem}
+  .search-btn:hover{transform:translateY(-2px) scale(1.04)}
+  .popular{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 26px;align-items:center;color:var(--muted);font-weight:700}
+  .popular button{border:none;background:#ede9fe;color:var(--violet);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;transition:.2s}
+  .popular button:hover{background:var(--violet);color:#fff;transform:translateY(-2px)}
+  #resultCount{font-weight:800;color:var(--blue)}
+
+  .ai-float{position:fixed;right:22px;bottom:98px;height:56px;padding:0 22px;border-radius:999px;border:none;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:900;font-size:1rem;cursor:pointer;z-index:65;box-shadow:0 18px 42px rgba(219,39,119,.45);animation:floaty 3.5s ease-in-out infinite;transition:.25s}
+  .ai-float:hover{transform:scale(1.06)}
+  .chatbot{bottom:166px}
+  .chat-input{display:flex;gap:8px;padding:12px 14px;background:#fff;border-top:1px solid var(--soft)}
+  .chat-input input{flex:1;border:2px solid var(--soft);border-radius:999px;padding:11px 16px;outline:none;font-size:.95rem}
+  .chat-input input:focus{border-color:var(--violet)}
+  .chat-input button{border:none;background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;font-weight:900;border-radius:999px;padding:0 20px;cursor:pointer}
+  .typing-dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:4px;animation:tdot 1s infinite}
+  .typing-dots span:nth-child(2){animation-delay:.15s}.typing-dots span:nth-child(3){animation-delay:.3s}
+  @keyframes tdot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+
+  body.dark{background:#020617;color:#e2e8f0}
+  body.dark header{background:rgba(2,6,23,.88)}
+  body.dark .menu a{color:#e2e8f0}
+  body.dark .card,body.dark .feat,body.dark .faq details{background:rgba(15,23,42,.92);border-color:#1e293b}
+  body.dark .card p,body.dark .feat p,body.dark .sub,body.dark .faq p{color:#94a3b8}
+  body.dark .chip,body.dark .sizes button{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  body.dark .drawer,body.dark .modal .box{background:#0f172a;color:#e2e8f0}
+  body.dark .searchbox input{background:#0f172a;color:#e2e8f0}
+  .off-badge{position:absolute;top:14px;left:14px;background:linear-gradient(90deg,var(--pink),#f97316);color:#fff;font-weight:900;font-size:.8rem;padding:6px 12px;border-radius:999px;z-index:2;box-shadow:0 10px 24px rgba(219,39,119,.4)}
+  .countdown{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .countdown div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:10px 16px;min-width:74px}
+  .countdown b{font-size:1.5rem;display:block}
+  .countdown span{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+  .shipbar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0 14px}
+  .shipbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));border-radius:999px;transition:width .5s}
+  select.sort{padding:13px 18px;border-radius:999px;border:2px solid var(--soft);font-weight:800;background:#fff;cursor:pointer}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -143,6 +189,7 @@
     <div class="brand">DENIM <span>HOUSE</span></div>
     <div class="menu">
       <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#order">How to order</a>
+      <button class="chip" id="darkBtn" onclick="toggleDark()">🌙</button>
       <button class="chip" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('search').focus();},600)">🔍</button>
       <button class="cart-btn" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
     </div>
@@ -170,13 +217,14 @@
       <h2>❄️ Winter Offer</h2>
       <p>Hoodies &amp; puffer jackets up to 30% off — cash on delivery, easy size exchange.</p>
       <button onclick="filterWinter()">Shop winter collection</button>
+      <div class="countdown"><div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div><div><b id="cdM">0</b><span>Minutes</span></div><div><b id="cdS">0</b><span>Seconds</span></div></div>
     </div>
   </section>
   <section id="shop">
     <h2 class="reveal">Shop the collection</h2>
     <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Search products... (jeans, t-shirt, hoodie, jacket)"><button class="cart-btn" onclick="applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🔍 Search</button>
+      <div class="searchbox"><input id="search" type="search" placeholder="Search products..." autocomplete="off"><button class="clear" id="clearSearch" onclick="clearSearch()">✕</button><div class="suggest" id="suggest"></div></div><button class="search-btn" onclick="applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🔍 Search</button>
       <button class="chip sel" data-f="all">All</button>
       <button class="chip" data-f="slim">Slim</button>
       <button class="chip" data-f="baggy">Baggy</button>
@@ -184,7 +232,9 @@
       <button class="chip" data-f="t-shirt">T-Shirt</button>
       <button class="chip" data-f="winter">Winter</button>
       <button class="chip" onclick="document.getElementById('sizeModal').classList.add('open')">Size chart</button>
+      <select class="sort" id="sortSel" onchange="sortProducts()"><option value="feat">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name A–Z</option></select>
     </div>
+    <div class="popular">Popular: <button onclick="quickSearch('jeans')">Jeans</button><button onclick="quickSearch('t-shirt')">T-Shirt</button><button onclick="quickSearch('hoodie')">Hoodie</button><button onclick="quickSearch('winter')">Winter</button><button onclick="quickSearch('cargo')">Cargo</button><span id="resultCount"></span></div>
     <div class="grid" id="products"></div>
   </section>
 
@@ -240,6 +290,7 @@
   <header><b style="font-size:1.2rem">Your cart</b><button class="cart-btn" onclick="toggleCart(false)">Close</button></header>
   <div class="items" id="cartItems"><p style="color:var(--muted);padding:20px 0">Your cart is empty.</p></div>
   <footer>
+    <p id="shipMsg" style="font-weight:700;margin-bottom:6px"></p><div class="shipbar"><i id="shipFill" style="width:0%"></i></div>
     <div class="total"><span>Total</span><span id="cartTotal">৳0</span></div>
     <a class="checkout" id="checkoutBtn" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Order on Messenger</a>
   </footer>
@@ -248,6 +299,7 @@
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" onclick="return openChat(event)">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.92 1.46 5.52 3.74 7.18V22l3.42-1.88c.9.25 1.86.38 2.84.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44l-2.55-2.72-4.98 2.72 5.48-5.82 2.6 2.72 4.92-2.72-5.47 5.82z"/></svg>
 </a>
+<button class="ai-float" onclick="document.getElementById('chatbot').classList.toggle('open')">🤖 AI Chat</button>
 <div class="chatbot" id="chatbot">
   <div class="head">🤖 Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div>
   <div class="msgs" id="chatMsgs"><div class="msg bot">Assalamu alaikum! 👋 Price, size or delivery — ki jante chan?</div></div>
@@ -257,6 +309,7 @@
     <button onclick="askBot('delivery')">Delivery?</button>
     <button onclick="askBot('order')">Order korbo</button>
   </div>
+  <div class="chat-input"><input id="chatText" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
 </div>
 <button id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <div class="modal" id="sizeModal" onclick="if(event.target===this)this.classList.remove('open')">
@@ -379,8 +432,8 @@ renderCart();
   var activeFilter='all';
   function applyFilter(){
     var q=document.getElementById('search').value.toLowerCase();
-    document.querySelectorAll('#products .card').forEach(function(card,i){
-      var p=PRODUCTS[i],name=p.name.toLowerCase();
+    document.querySelectorAll('#products .card').forEach(function(card){
+      var name=card.querySelector('h3').textContent.toLowerCase();
       var ok=(activeFilter==='all'||name.indexOf(activeFilter)>-1)&&name.indexOf(q)>-1;
       card.style.display=ok?'':'none';
     });
@@ -440,6 +493,106 @@ renderCart();
     activeFilter='winter';applyFilter();
     document.getElementById('shop').scrollIntoView({behavior:'smooth'});
   }
+
+  // fancy search: suggestions, clear, animated placeholder, result count
+  var searchInput=document.getElementById('search'),suggestBox=document.getElementById('suggest');
+  function clearSearch(){searchInput.value='';document.getElementById('clearSearch').classList.remove('show');suggestBox.classList.remove('show');applyFilter();searchInput.focus();}
+  function quickSearch(q){searchInput.value=q;document.getElementById('clearSearch').classList.add('show');applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'});}
+  searchInput.addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    document.getElementById('clearSearch').classList.toggle('show',!!q);
+    if(!q){suggestBox.classList.remove('show');return;}
+    var hits=PRODUCTS.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1;}).slice(0,5);
+    if(!hits.length){suggestBox.innerHTML='<button>No product found — try jeans, hoodie, cargo</button>';}
+    else suggestBox.innerHTML=hits.map(function(p){
+      return '<button onclick="openDetails('+p.id+');document.getElementById(\'suggest\').classList.remove(\'show\')"><img src="'+p.img+'" alt=""><span>'+p.name+'<small>৳'+p.price+' • '+p.tag+'</small></span></button>';
+    }).join('');
+    suggestBox.classList.add('show');
+  });
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){suggestBox.classList.remove('show');applyFilter();}});
+  document.addEventListener('click',function(e){if(!e.target.closest('.searchbox'))suggestBox.classList.remove('show');});
+  var _apply=applyFilter;
+  applyFilter=function(){_apply();
+    var visible=[].filter.call(document.querySelectorAll('#products .card'),function(c){return c.style.display!=='none';}).length;
+    document.getElementById('resultCount').textContent=visible+' product'+(visible===1?'':'s')+' found';
+  };
+  applyFilter();
+  (function(){var words=['Search jeans...','Search drop shoulder t-shirt...','Search winter hoodie...','Search cargo pants...','Search puffer jacket...'];
+    var wi=0;setInterval(function(){if(document.activeElement!==searchInput&&!searchInput.value){wi=(wi+1)%words.length;searchInput.placeholder=words[wi];}},2600);})();
+
+  // free-text AI chat
+  function botReply(text){
+    var q=text.toLowerCase();
+    var hit=PRODUCTS.filter(function(p){return p.name.toLowerCase().split(' ').some(function(w){return w.length>3&&q.indexOf(w)>-1;});});
+    if(hit.length)return hit.slice(0,3).map(function(p){return '👖 '+p.name+' — ৳'+p.price+' (size 28-36 available)';}).join('<br>')+'<br>Order korte product-e click kore Add to cart korun!';
+    if(q.indexOf('price')>-1||q.indexOf('dam')>-1)return ANSWERS.price;
+    if(q.indexOf('size')>-1)return ANSWERS.size;
+    if(q.indexOf('deliver')>-1||q.indexOf('parcel')>-1)return ANSWERS.delivery;
+    if(q.indexOf('order')>-1||q.indexOf('kinbo')>-1||q.indexOf('buy')>-1)return ANSWERS.order;
+    if(q.indexOf('pay')>-1||q.indexOf('bkash')>-1||q.indexOf('cash')>-1)return 'Cash on delivery ache, bKash/Nagad-o cholbe. 💵';
+    if(q.indexOf('exchange')>-1||q.indexOf('return')>-1)return '7 diner moddhe free size exchange ache. 🔁';
+    if(q.indexOf('hi')>-1||q.indexOf('hello')>-1||q.indexOf('salam')>-1)return 'Assalamu alaikum! 👋 Ki product khujchen — jeans, t-shirt, hoodie?';
+    return 'Bujhlam! Product er naam likhun (jeans / hoodie / cargo), ba price, size, delivery niye jiggesh korun. 🤖';
+  }
+  function sendChat(){
+    var input=document.getElementById('chatText'),text=input.value.trim();if(!text)return;
+    var box=document.getElementById('chatMsgs');
+    box.innerHTML+='<div class="msg user">'+text.replace(/</g,'&lt;')+'</div>';
+    input.value='';box.scrollTop=box.scrollHeight;
+    var tid='t'+Date.now();
+    box.innerHTML+='<div class="msg bot typing-dots" id="'+tid+'"><span></span><span></span><span></span></div>';
+    box.scrollTop=box.scrollHeight;
+    setTimeout(function(){var el=document.getElementById(tid);if(el)el.outerHTML='<div class="msg bot">'+botReply(text)+'</div>';box.scrollTop=box.scrollHeight;},900);
+  }
+
+  // dark mode
+  function toggleDark(){document.body.classList.toggle('dark');
+    document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';}
+  // discount badges
+  document.querySelectorAll('#products .card').forEach(function(card,i){
+    var p=PRODUCTS[i],off=Math.round((1-p.price/p.old)*100);
+    var b=document.createElement('span');b.className='off-badge';b.textContent='-'+off+'% OFF';card.appendChild(b);
+  });
+  // sort
+  function sortProducts(){
+    var v=document.getElementById('sortSel').value,grid=document.getElementById('products');
+    var cards=[].slice.call(grid.children);
+    cards.sort(function(a,b){
+      var pa=PRODUCTS[[].indexOf.call(grid.children,a)]||{},pb=PRODUCTS[[].indexOf.call(grid.children,b)]||{};
+      return 0;});
+    // simpler: reorder by product data order
+    var order=PRODUCTS.slice();
+    if(v==='low')order.sort(function(a,b){return a.price-b.price;});
+    if(v==='high')order.sort(function(a,b){return b.price-a.price;});
+    if(v==='name')order.sort(function(a,b){return a.name.localeCompare(b.name);});
+    var byId={};cards.forEach(function(c,i){byId[PRODUCTS[i].id]=c;});
+    order.forEach(function(p){grid.appendChild(byId[p.id]);});
+    // rebind click handlers after reorder
+    document.querySelectorAll('#products .card').forEach(function(card){
+      var name=card.querySelector('h3').textContent;
+      var prod=PRODUCTS.find(function(x){return x.name===name;});
+      card.querySelector('img').onclick=function(){openDetails(prod.id);};
+      card.querySelector('h3').onclick=function(){openDetails(prod.id);};
+    });
+    applyFilter();
+  }
+  // countdown to end of month
+  (function(){function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,1);
+    var d=Math.max(0,end-now);
+    document.getElementById('cdD').textContent=Math.floor(d/86400000);
+    document.getElementById('cdH').textContent=Math.floor(d/3600000)%24;
+    document.getElementById('cdM').textContent=Math.floor(d/60000)%60;
+    document.getElementById('cdS').textContent=Math.floor(d/1000)%60;}
+    tick();setInterval(tick,1000);})();
+  // free delivery progress (hook into renderCart)
+  var _render=renderCart;
+  renderCart=function(){_render();
+    var total=cart.reduce(function(s,i){var p=PRODUCTS.find(function(x){return x.id===i.id;});return s+p.price*i.qty;},0);
+    var goal=2000,pct=Math.min(100,total/goal*100);
+    document.getElementById('shipFill').style.width=pct+'%';
+    document.getElementById('shipMsg').textContent=total>=goal?'🎉 Free delivery unlocked!':'Add ৳'+(goal-total)+' more for FREE delivery';
+  };
+  renderCart();
 </script>
 </body>
 </html>
