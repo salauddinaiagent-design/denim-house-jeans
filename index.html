@@ -84,10 +84,57 @@
   footer.site b{color:var(--navy)}
   .reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.25,1)}
   .reveal.in{opacity:1;transform:none}
+
+  .announce{background:linear-gradient(90deg,var(--navy),var(--violet),var(--pink));color:#fff;text-align:center;font-weight:800;padding:10px 16px;font-size:.95rem}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+  .toolbar input{flex:1;min-width:200px;padding:14px 20px;border-radius:999px;border:2px solid var(--soft);font-size:1rem;outline:none;transition:.25s}
+  .toolbar input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(29,111,242,.15)}
+  .chip{border:2px solid var(--soft);background:#fff;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;transition:.25s}
+  .chip.sel,.chip:hover{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
+  .heart{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.92);font-size:1.25rem;cursor:pointer;box-shadow:0 10px 24px rgba(7,26,48,.18);transition:.25s;z-index:2}
+  .heart:hover{transform:scale(1.15)}
+  .heart.on{background:var(--pink);color:#fff}
+  .card{position:relative}
+  .stars{color:#f59e0b;font-weight:800;margin-bottom:8px}
+  .messenger-float{position:fixed;right:22px;bottom:22px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#00b2ff,#006aff 55%,#a033ff);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,106,255,.45);z-index:65;animation:pulseRing 2.2s ease-out infinite;transition:.25s}
+  .messenger-float:hover{transform:scale(1.1) rotate(6deg)}
+  @keyframes pulseRing{0%{box-shadow:0 18px 40px rgba(0,106,255,.45),0 0 0 0 rgba(0,178,255,.5)}100%{box-shadow:0 18px 40px rgba(0,106,255,.45),0 0 0 22px rgba(0,178,255,0)}}
+  .chatbot{position:fixed;right:22px;bottom:98px;width:min(350px,92vw);background:#fff;border-radius:24px;box-shadow:0 34px 80px rgba(7,26,48,.35);z-index:66;overflow:hidden;transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.9,.25,1)}
+  .chatbot.open{transform:none;opacity:1;pointer-events:auto}
+  .chatbot .head{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;padding:16px 20px;font-weight:900}
+  .chatbot .msgs{height:260px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f1f5f9}
+  .msg{max-width:82%;padding:11px 15px;border-radius:18px;line-height:1.5;font-size:.94rem;animation:msgIn .3s ease both}
+  @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .msg.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:6px;box-shadow:0 6px 16px rgba(7,26,48,.08)}
+  .msg.user{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+  .chatbot .quick{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#fff}
+  .chatbot .quick button{border:2px solid var(--soft);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;transition:.2s}
+  .chatbot .quick button:hover{background:var(--navy);color:#fff}
+  .faq details{background:rgba(255,255,255,.92);border:1px solid var(--soft);border-radius:18px;padding:18px 22px;margin-bottom:14px;box-shadow:0 12px 30px rgba(7,26,48,.06)}
+  .faq summary{font-weight:900;cursor:pointer;font-size:1.05rem}
+  .faq p{color:var(--muted);line-height:1.65;margin-top:10px}
+  .newsletter{background:linear-gradient(120deg,var(--navy),var(--violet),var(--pink));border-radius:28px;padding:44px;color:#fff;text-align:center;box-shadow:0 30px 70px rgba(124,58,237,.35)}
+  .newsletter h2{color:#fff}
+  .newsletter p{opacity:.9;margin-bottom:24px}
+  .newsletter form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .newsletter input{padding:15px 22px;border-radius:999px;border:none;min-width:min(320px,80vw);font-size:1rem;outline:none}
+  .newsletter button{padding:15px 30px;border-radius:999px;border:none;background:#fff;color:var(--violet);font-weight:900;cursor:pointer;transition:.25s}
+  .newsletter button:hover{transform:translateY(-2px) scale(1.03)}
+  .payrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .pay{background:#fff;border:1px solid var(--soft);border-radius:14px;padding:10px 20px;font-weight:900;box-shadow:0 10px 24px rgba(7,26,48,.07)}
+  #toTop{position:fixed;left:22px;bottom:22px;width:54px;height:54px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.3rem;cursor:pointer;z-index:65;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 36px rgba(7,26,48,.35)}
+  #toTop.show{opacity:1;pointer-events:auto}
+  .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal .box{background:#fff;border-radius:26px;max-width:560px;width:100%;padding:30px;box-shadow:0 40px 100px rgba(7,26,48,.4);animation:msgIn .35s ease both;max-height:88dvh;overflow:auto}
+  .modal table{width:100%;border-collapse:collapse;margin-top:16px}
+  .modal th,.modal td{border:1px solid var(--soft);padding:10px;text-align:center}
+  .modal th{background:#eff6ff}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="announce">🔥 Eid Sale — up to 30% off + Cash on Delivery all over Bangladesh</div>
 <header>
   <div class="wrap"><nav>
     <div class="brand">DENIM <span>HOUSE</span></div>
@@ -117,6 +164,14 @@
   <section id="shop">
     <h2 class="reveal">Shop the collection</h2>
     <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search jeans... (slim, baggy, black)">
+      <button class="chip sel" data-f="all">All</button>
+      <button class="chip" data-f="slim">Slim</button>
+      <button class="chip" data-f="baggy">Baggy</button>
+      <button class="chip" data-f="black">Black</button>
+      <button class="chip" onclick="document.getElementById('sizeModal').classList.add('open')">Size chart</button>
+    </div>
     <div class="grid" id="products"></div>
   </section>
 
@@ -140,6 +195,24 @@
       <div class="feat reveal"><div class="ico">3️⃣</div><h3>Pay on delivery</h3><p>Your parcel arrives in 2–4 days. Check it, then pay cash.</p></div>
     </div>
   </section>
+
+  <section id="faq" class="faq">
+    <h2 class="reveal">Frequently asked questions</h2>
+    <p class="sub reveal">Everything you need to know before ordering.</p>
+    <details class="reveal"><summary>How do I pay?</summary><p>Cash on delivery — pay in cash when your parcel arrives. No advance payment needed.</p></details>
+    <details class="reveal"><summary>How long does delivery take?</summary><p>Inside Dhaka 1–2 days, outside Dhaka 2–4 days.</p></details>
+    <details class="reveal"><summary>Can I exchange the size?</summary><p>Yes, size exchange is free within 7 days if the jeans are unused with tags.</p></details>
+    <details class="reveal"><summary>How do I know my size?</summary><p>Tap the Size chart button in the shop section, or message us on Messenger and our AI assistant will help instantly.</p></details>
+  </section>
+
+  <section>
+    <div class="newsletter reveal">
+      <h2>Get offers first</h2>
+      <p>Join the list for new arrivals, restocks and member-only discounts.</p>
+      <form onsubmit="return subscribe(event)"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form>
+      <div class="payrow"><span class="pay">💵 Cash on Delivery</span><span class="pay">📱 bKash</span><span class="pay">🚀 Nagad</span><span class="pay">💳 Card</span></div>
+    </div>
+  </section>
 </div>
 
 <footer class="site">
@@ -158,6 +231,29 @@
     <a class="checkout" id="checkoutBtn" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Order on Messenger</a>
   </footer>
 </aside>
+
+<a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" onclick="return openChat(event)">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.92 1.46 5.52 3.74 7.18V22l3.42-1.88c.9.25 1.86.38 2.84.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44l-2.55-2.72-4.98 2.72 5.48-5.82 2.6 2.72 4.92-2.72-5.47 5.82z"/></svg>
+</a>
+<div class="chatbot" id="chatbot">
+  <div class="head">🤖 Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div>
+  <div class="msgs" id="chatMsgs"><div class="msg bot">Assalamu alaikum! 👋 Price, size or delivery — ki jante chan?</div></div>
+  <div class="quick">
+    <button onclick="askBot('price')">Price?</button>
+    <button onclick="askBot('size')">Size?</button>
+    <button onclick="askBot('delivery')">Delivery?</button>
+    <button onclick="askBot('order')">Order korbo</button>
+  </div>
+</div>
+<button id="toTop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<div class="modal" id="sizeModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="box"><h2>Size chart</h2><p style="color:var(--muted)">Waist measurement in inches.</p>
+  <table><tr><th>Size</th><th>Waist</th><th>Length</th></tr>
+  <tr><td>28</td><td>28"</td><td>39"</td></tr><tr><td>30</td><td>30"</td><td>40"</td></tr>
+  <tr><td>32</td><td>32"</td><td>41"</td></tr><tr><td>34</td><td>34"</td><td>42"</td></tr>
+  <tr><td>36</td><td>36"</td><td>42"</td></tr></table>
+  <button class="add" style="margin-top:20px" onclick="document.getElementById('sizeModal').classList.remove('open')">Close</button></div>
+</div>
 <div class="toast" id="toast">Added to cart</div>
 
 <script>
@@ -219,6 +315,45 @@ function showToast(msg){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 renderCart();
+
+  // wishlist hearts + ratings
+  document.querySelectorAll('.card').forEach(function(card,i){
+    var h=document.createElement('button');h.className='heart';h.textContent='♡';h.title='Wishlist';
+    h.onclick=function(){h.classList.toggle('on');h.textContent=h.classList.contains('on')?'♥':'♡';showToast(h.classList.contains('on')?'Added to wishlist':'Removed from wishlist');};
+    card.appendChild(h);
+    var stars=document.createElement('div');stars.className='stars';stars.textContent='★★★★★ '+(4.6+(i%4)*0.1).toFixed(1);
+    var body=card.querySelector('.body');body.insertBefore(stars,body.children[2]);
+  });
+  // search + filter
+  var activeFilter='all';
+  function applyFilter(){
+    var q=document.getElementById('search').value.toLowerCase();
+    document.querySelectorAll('#products .card').forEach(function(card,i){
+      var p=PRODUCTS[i],name=p.name.toLowerCase();
+      var ok=(activeFilter==='all'||name.indexOf(activeFilter)>-1)&&name.indexOf(q)>-1;
+      card.style.display=ok?'':'none';
+    });
+  }
+  document.getElementById('search').addEventListener('input',applyFilter);
+  document.querySelectorAll('.chip[data-f]').forEach(function(chip){
+    chip.onclick=function(){document.querySelectorAll('.chip[data-f]').forEach(function(c){c.classList.remove('sel');});
+      chip.classList.add('sel');activeFilter=chip.dataset.f;applyFilter();};
+  });
+  // chatbot
+  var ANSWERS={price:'Jeans er price ৳1190 theke ৳1440 porjonto. Shop section-e shob price deya ache! 👖',
+    size:'Size ache 28, 30, 32, 34, 36. Size chart button-e tap korlei map paben. 📏',
+    delivery:'Dhaka-r vitore 1-2 din, baire 2-4 din. Cash on delivery! 🚚',
+    order:'Product select kore Add to cart, tarpor Cart theke Order on Messenger tap korun. Ami order confirm kore dibo! ✅'};
+  var QUESTIONS={price:'Price koto?',size:'Size ki ki ache?',delivery:'Delivery kivabe?',order:'Order korbo'};
+  function openChat(e){e.preventDefault();document.getElementById('chatbot').classList.toggle('open');return false;}
+  function askBot(key){
+    var box=document.getElementById('chatMsgs');
+    box.innerHTML+='<div class="msg user">'+QUESTIONS[key]+'</div>';
+    box.scrollTop=box.scrollHeight;
+    setTimeout(function(){box.innerHTML+='<div class="msg bot">'+ANSWERS[key]+'</div>';box.scrollTop=box.scrollHeight;},650);
+  }
+  function subscribe(e){e.preventDefault();showToast('Subscribed! Offers coming soon 🎉');e.target.reset();return false;}
+  addEventListener('scroll',function(){document.getElementById('toTop').classList.toggle('show',scrollY>600);},{passive:true});
 </script>
 </body>
 </html>
