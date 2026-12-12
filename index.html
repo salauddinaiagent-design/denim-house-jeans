@@ -179,6 +179,13 @@
   .shipbar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0 14px}
   .shipbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));border-radius:999px;transition:width .5s}
   select.sort{padding:13px 18px;border-radius:999px;border:2px solid var(--soft);font-weight:800;background:#fff;cursor:pointer}
+
+  .messenger-float{right:20px;bottom:20px;z-index:66}
+  .ai-float{right:20px;bottom:96px;z-index:66;height:54px}
+  .chatbot{right:20px;bottom:162px;z-index:67;width:min(360px,calc(100vw - 40px))}
+  .chatbot .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .chat-close{border:none;background:rgba(255,255,255,.25);color:#fff;width:32px;height:32px;border-radius:50%;font-weight:900;cursor:pointer;flex:none}
+  @media(max-width:640px){.ai-float{bottom:92px;padding:0 18px}.chatbot{bottom:156px}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -301,7 +308,7 @@
 </a>
 <button class="ai-float" onclick="document.getElementById('chatbot').classList.toggle('open')">🤖 AI Chat</button>
 <div class="chatbot" id="chatbot">
-  <div class="head">🤖 Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div>
+  <div class="head"><div>🤖 Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div><button class="chat-close" onclick="document.getElementById('chatbot').classList.remove('open')" aria-label="Close chat">✕</button></div>
   <div class="msgs" id="chatMsgs"><div class="msg bot">Assalamu alaikum! 👋 Price, size or delivery — ki jante chan?</div></div>
   <div class="quick">
     <button onclick="askBot('price')">Price?</button>
