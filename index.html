@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DENIM HOUSE — Premium Jeans | Sala Uddin AI Automation Demo Store</title>
 <meta name="description" content="Premium jeans e-commerce demo store built by Sala Uddin AI Automation. Slim, baggy, black stretch denim with cash on delivery.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   :root{--navy:#071a30;--blue:#1d6ff2;--violet:#7c3aed;--pink:#db2777;--sky:#38bdf8;--muted:#64748b;--soft:#e2e8f0;--bg:#f8fafc}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -60,7 +61,7 @@
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
   .feat{background:rgba(255,255,255,.9);border:1px solid var(--soft);border-radius:20px;padding:26px;box-shadow:0 14px 36px rgba(7,26,48,.07);transition:.3s}
   .feat:hover{transform:translateY(-6px)}
-  .feat .ico{font-size:2rem;margin-bottom:12px}
+  .feat .ico{font-size:2rem;margin-bottom:12px;color:var(--violet)}
   .feat h3{margin-bottom:8px}
   .feat p{color:var(--muted);line-height:1.6;font-size:.95rem}
   .drawer{position:fixed;top:0;right:-400px;width:min(380px,92vw);height:100dvh;background:#fff;z-index:60;box-shadow:-24px 0 60px rgba(7,26,48,.25);transition:right .4s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column}
@@ -190,14 +191,14 @@
 </style>
 </head>
 <body>
-<div class="announce">🔥 Eid Sale — up to 30% off + Cash on Delivery all over Bangladesh</div>
+<div class="announce"><i class="fa-solid fa-fire"></i> Eid Sale — up to 30% off + Cash on Delivery all over Bangladesh</div>
 <header>
   <div class="wrap"><nav>
     <div class="brand">DENIM <span>HOUSE</span></div>
     <div class="menu">
       <a href="#shop">Shop</a><a href="#why">Why us</a><a href="#order">How to order</a>
-      <button class="chip" id="darkBtn" onclick="toggleDark()">🌙</button>
-      <button class="chip" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('search').focus();},600)">🔍</button>
+      <button class="chip" id="darkBtn" onclick="toggleDark()"><i class="fa-solid fa-moon"></i></button>
+      <button class="chip" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('search').focus();},600)"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button class="cart-btn" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
     </div>
   </nav></div>
@@ -221,7 +222,7 @@
 
   <section style="padding-bottom:0">
     <div class="newsletter reveal" style="background:linear-gradient(120deg,#0c2d4d,#1d6ff2,#38bdf8)">
-      <h2>❄️ Winter Offer</h2>
+      <h2><i class="fa-solid fa-snowflake"></i> Winter Offer</h2>
       <p>Hoodies &amp; puffer jackets up to 30% off — cash on delivery, easy size exchange.</p>
       <button onclick="filterWinter()">Shop winter collection</button>
       <div class="countdown"><div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div><div><b id="cdM">0</b><span>Minutes</span></div><div><b id="cdS">0</b><span>Seconds</span></div></div>
@@ -231,7 +232,7 @@
     <h2 class="reveal">Shop the collection</h2>
     <p class="sub reveal">Pick your size, add to cart, and confirm your order on Messenger.</p>
     <div class="toolbar">
-      <div class="searchbox"><input id="search" type="search" placeholder="Search products..." autocomplete="off"><button class="clear" id="clearSearch" onclick="clearSearch()">✕</button><div class="suggest" id="suggest"></div></div><button class="search-btn" onclick="applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🔍 Search</button>
+      <div class="searchbox"><input id="search" type="search" placeholder="Search products..." autocomplete="off"><button class="clear" id="clearSearch" onclick="clearSearch()">✕</button><div class="suggest" id="suggest"></div></div><button class="search-btn" onclick="applyFilter();document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
       <button class="chip sel" data-f="all">All</button>
       <button class="chip" data-f="slim">Slim</button>
       <button class="chip" data-f="baggy">Baggy</button>
@@ -249,10 +250,10 @@
     <h2 class="reveal">Why Denim House</h2>
     <p class="sub reveal">Quality denim, honest prices, zero hassle.</p>
     <div class="features">
-      <div class="feat reveal"><div class="ico">🧵</div><h3>Premium fabric</h3><p>Heavy, durable denim with stretch where it matters — built to keep its shape wash after wash.</p></div>
-      <div class="feat reveal"><div class="ico">💵</div><h3>Cash on delivery</h3><p>Pay only when your jeans arrive at your door. No advance payment needed.</p></div>
-      <div class="feat reveal"><div class="ico">🔁</div><h3>Easy size exchange</h3><p>Wrong size? Exchange within 7 days, no questions asked.</p></div>
-      <div class="feat reveal"><div class="ico">🤖</div><h3>Instant replies</h3><p>AI automation answers price, size and delivery questions 24/7 — even at midnight.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-scissors"></i></div><h3>Premium fabric</h3><p>Heavy, durable denim with stretch where it matters — built to keep its shape wash after wash.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-money-bill-wave"></i></div><h3>Cash on delivery</h3><p>Pay only when your jeans arrive at your door. No advance payment needed.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-rotate-left"></i></div><h3>Easy size exchange</h3><p>Wrong size? Exchange within 7 days, no questions asked.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-robot"></i></div><h3>Instant replies</h3><p>AI automation answers price, size and delivery questions 24/7 — even at midnight.</p></div>
     </div>
   </section>
 
@@ -260,9 +261,9 @@
     <h2 class="reveal">How to order</h2>
     <p class="sub reveal">Three simple steps.</p>
     <div class="features">
-      <div class="feat reveal"><div class="ico">1️⃣</div><h3>Choose your jeans</h3><p>Select a style and size, then add it to your cart.</p></div>
-      <div class="feat reveal"><div class="ico">2️⃣</div><h3>Confirm on Messenger</h3><p>Tap checkout — your order details open in Messenger. Send your name, address and phone.</p></div>
-      <div class="feat reveal"><div class="ico">3️⃣</div><h3>Pay on delivery</h3><p>Your parcel arrives in 2–4 days. Check it, then pay cash.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-cart-shopping"></i></div><h3>Choose your jeans</h3><p>Select a style and size, then add it to your cart.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-brands fa-facebook-messenger"></i></div><h3>Confirm on Messenger</h3><p>Tap checkout — your order details open in Messenger. Send your name, address and phone.</p></div>
+      <div class="feat reveal"><div class="ico"><i class="fa-solid fa-truck-fast"></i></div><h3>Pay on delivery</h3><p>Your parcel arrives in 2–4 days. Check it, then pay cash.</p></div>
     </div>
   </section>
 
@@ -280,7 +281,7 @@
       <h2>Get offers first</h2>
       <p>Join the list for new arrivals, restocks and member-only discounts.</p>
       <form onsubmit="return subscribe(event)"><input type="email" required placeholder="Your email address"><button type="submit">Subscribe</button></form>
-      <div class="payrow"><span class="pay">💵 Cash on Delivery</span><span class="pay">📱 bKash</span><span class="pay">🚀 Nagad</span><span class="pay">💳 Card</span></div>
+      <div class="payrow"><span class="pay"><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span><span class="pay"><i class="fa-solid fa-mobile-screen"></i> bKash</span><span class="pay"><i class="fa-solid fa-rocket"></i> Nagad</span><span class="pay"><i class="fa-solid fa-credit-card"></i> Card</span></div>
     </div>
   </section>
 </div>
@@ -306,10 +307,10 @@
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" onclick="return openChat(event)">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.92 1.46 5.52 3.74 7.18V22l3.42-1.88c.9.25 1.86.38 2.84.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44l-2.55-2.72-4.98 2.72 5.48-5.82 2.6 2.72 4.92-2.72-5.47 5.82z"/></svg>
 </a>
-<button class="ai-float" onclick="document.getElementById('chatbot').classList.toggle('open')">🤖 AI Chat</button>
+<button class="ai-float" onclick="document.getElementById('chatbot').classList.toggle('open')"><i class="fa-solid fa-robot"></i> AI Chat</button>
 <div class="chatbot" id="chatbot">
-  <div class="head"><div>🤖 Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div><button class="chat-close" onclick="document.getElementById('chatbot').classList.remove('open')" aria-label="Close chat">✕</button></div>
-  <div class="msgs" id="chatMsgs"><div class="msg bot">Assalamu alaikum! 👋 Price, size or delivery — ki jante chan?</div></div>
+  <div class="head"><div><i class="fa-solid fa-robot"></i> Denim House AI Assistant<br><small style="font-weight:600;opacity:.9">Instant replies, 24/7</small></div><button class="chat-close" onclick="document.getElementById('chatbot').classList.remove('open')" aria-label="Close chat">✕</button></div>
+  <div class="msgs" id="chatMsgs"><div class="msg bot">Assalamu alaikum! Price, size or delivery — ki jante chan?</div></div>
   <div class="quick">
     <button onclick="askBot('price')">Price?</button>
     <button onclick="askBot('size')">Size?</button>
@@ -429,10 +430,10 @@ renderCart();
 
   // wishlist hearts + ratings
   document.querySelectorAll('.card').forEach(function(card,i){
-    var h=document.createElement('button');h.className='heart';h.textContent='♡';h.title='Wishlist';
-    h.onclick=function(){h.classList.toggle('on');h.textContent=h.classList.contains('on')?'♥':'♡';showToast(h.classList.contains('on')?'Added to wishlist':'Removed from wishlist');};
+    var h=document.createElement('button');h.className='heart';h.innerHTML='<i class="fa-regular fa-heart"></i>';h.title='Wishlist';
+    h.onclick=function(){h.classList.toggle('on');h.innerHTML=h.classList.contains('on')?'<i class="fa-solid fa-heart"></i>':'<i class="fa-regular fa-heart"></i>';showToast(h.classList.contains('on')?'Added to wishlist':'Removed from wishlist');};
     card.appendChild(h);
-    var stars=document.createElement('div');stars.className='stars';stars.textContent='★★★★★ '+(4.6+(i%4)*0.1).toFixed(1);
+    var stars=document.createElement('div');stars.className='stars';stars.innerHTML='<i class="fa-solid fa-star"></i>'.repeat(5)+' '+(4.6+(i%4)*0.1).toFixed(1);
     var body=card.querySelector('.body');body.insertBefore(stars,body.children[2]);
   });
   // search + filter
@@ -451,10 +452,10 @@ renderCart();
       chip.classList.add('sel');activeFilter=chip.dataset.f;applyFilter();};
   });
   // chatbot
-  var ANSWERS={price:'Jeans er price ৳1190 theke ৳1440 porjonto. Shop section-e shob price deya ache! 👖',
-    size:'Size ache 28, 30, 32, 34, 36. Size chart button-e tap korlei map paben. 📏',
-    delivery:'Dhaka-r vitore 1-2 din, baire 2-4 din. Cash on delivery! 🚚',
-    order:'Product select kore Add to cart, tarpor Cart theke Order on Messenger tap korun. Ami order confirm kore dibo! ✅'};
+  var ANSWERS={price:'Jeans er price ৳1190 theke ৳1440 porjonto. Shop section-e shob price deya ache!',
+    size:'Size ache 28, 30, 32, 34, 36. Size chart button-e tap korlei map paben..',
+    delivery:'Dhaka-r vitore 1-2 din, baire 2-4 din. Cash on delivery!.',
+    order:'Product select kore Add to cart, tarpor Cart theke Order on Messenger tap korun. Ami order confirm kore dibo!.'};
   var QUESTIONS={price:'Price koto?',size:'Size ki ki ache?',delivery:'Delivery kivabe?',order:'Order korbo'};
   function openChat(e){e.preventDefault();document.getElementById('chatbot').classList.toggle('open');return false;}
   function askBot(key){
@@ -463,7 +464,7 @@ renderCart();
     box.scrollTop=box.scrollHeight;
     setTimeout(function(){box.innerHTML+='<div class="msg bot">'+ANSWERS[key]+'</div>';box.scrollTop=box.scrollHeight;},650);
   }
-  function subscribe(e){e.preventDefault();showToast('Subscribed! Offers coming soon 🎉');e.target.reset();return false;}
+  function subscribe(e){e.preventDefault();showToast('Subscribed! Offers coming soon');e.target.reset();return false;}
   addEventListener('scroll',function(){document.getElementById('toTop').classList.toggle('show',scrollY>600);},{passive:true});
 
   // product details modal
@@ -473,7 +474,7 @@ renderCart();
     var img=document.getElementById('dImg');img.src=p.img;img.style.filter=p.filter||'';
     document.getElementById('dTag').textContent=p.tag;
     document.getElementById('dName').textContent=p.name;
-    document.getElementById('dStars').textContent='★★★★★ '+(4.6+(id%4)*0.1).toFixed(1)+' • In stock';
+    document.getElementById('dStars').innerHTML='<i class="fa-solid fa-star"></i>'.repeat(5)+' '+(4.6+(id%4)*0.1).toFixed(1)+' • In stock';
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dPrice').innerHTML='৳'+p.price+'<s>৳'+p.old+'</s>';
     document.getElementById('dSizes').innerHTML=SIZES.map(function(s){
@@ -531,15 +532,15 @@ renderCart();
   function botReply(text){
     var q=text.toLowerCase();
     var hit=PRODUCTS.filter(function(p){return p.name.toLowerCase().split(' ').some(function(w){return w.length>3&&q.indexOf(w)>-1;});});
-    if(hit.length)return hit.slice(0,3).map(function(p){return '👖 '+p.name+' — ৳'+p.price+' (size 28-36 available)';}).join('<br>')+'<br>Order korte product-e click kore Add to cart korun!';
+    if(hit.length)return hit.slice(0,3).map(function(p){return ''+p.name+' — ৳'+p.price+' (size 28-36 available)';}).join('<br>')+'<br>Order korte product-e click kore Add to cart korun!';
     if(q.indexOf('price')>-1||q.indexOf('dam')>-1)return ANSWERS.price;
     if(q.indexOf('size')>-1)return ANSWERS.size;
     if(q.indexOf('deliver')>-1||q.indexOf('parcel')>-1)return ANSWERS.delivery;
     if(q.indexOf('order')>-1||q.indexOf('kinbo')>-1||q.indexOf('buy')>-1)return ANSWERS.order;
-    if(q.indexOf('pay')>-1||q.indexOf('bkash')>-1||q.indexOf('cash')>-1)return 'Cash on delivery ache, bKash/Nagad-o cholbe. 💵';
-    if(q.indexOf('exchange')>-1||q.indexOf('return')>-1)return '7 diner moddhe free size exchange ache. 🔁';
-    if(q.indexOf('hi')>-1||q.indexOf('hello')>-1||q.indexOf('salam')>-1)return 'Assalamu alaikum! 👋 Ki product khujchen — jeans, t-shirt, hoodie?';
-    return 'Bujhlam! Product er naam likhun (jeans / hoodie / cargo), ba price, size, delivery niye jiggesh korun. 🤖';
+    if(q.indexOf('pay')>-1||q.indexOf('bkash')>-1||q.indexOf('cash')>-1)return 'Cash on delivery ache, bKash/Nagad-o cholbe..';
+    if(q.indexOf('exchange')>-1||q.indexOf('return')>-1)return '7 diner moddhe free size exchange ache..';
+    if(q.indexOf('hi')>-1||q.indexOf('hello')>-1||q.indexOf('salam')>-1)return 'Assalamu alaikum! Ki product khujchen — jeans, t-shirt, hoodie?';
+    return 'Bujhlam! Product er naam likhun (jeans / hoodie / cargo), ba price, size, delivery niye jiggesh korun.';
   }
   function sendChat(){
     var input=document.getElementById('chatText'),text=input.value.trim();if(!text)return;
@@ -554,7 +555,7 @@ renderCart();
 
   // dark mode
   function toggleDark(){document.body.classList.toggle('dark');
-    document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';}
+    document.getElementById('darkBtn').innerHTML=document.body.classList.contains('dark')?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';}
   // discount badges
   document.querySelectorAll('#products .card').forEach(function(card,i){
     var p=PRODUCTS[i],off=Math.round((1-p.price/p.old)*100);
@@ -597,7 +598,7 @@ renderCart();
     var total=cart.reduce(function(s,i){var p=PRODUCTS.find(function(x){return x.id===i.id;});return s+p.price*i.qty;},0);
     var goal=2000,pct=Math.min(100,total/goal*100);
     document.getElementById('shipFill').style.width=pct+'%';
-    document.getElementById('shipMsg').textContent=total>=goal?'🎉 Free delivery unlocked!':'Add ৳'+(goal-total)+' more for FREE delivery';
+    document.getElementById('shipMsg').textContent=total>=goal?'Free delivery unlocked!':'Add ৳'+(goal-total)+' more for FREE delivery';
   };
   renderCart();
 
