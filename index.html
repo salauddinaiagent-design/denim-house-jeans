@@ -419,28 +419,30 @@ var PRODUCTS=[
  {id:29,name:'Premium Panjabi',desc:'Bangladesh trending premium panjabi, Eid and Jummah favourite. Soft cotton, neat embroidery.',price:1450,old:1950,img:'assets/panjabi.jpg',tag:'BD Trending'},
  {id:30,name:'Kabli Set',desc:'Bangladesh trending kabli set with matching pajama. Comfortable festive look.',price:1650,old:2200,img:'assets/kabli.jpg',tag:'BD Trending'},
  {id:31,name:'Short Kurta',desc:'Bangladesh trending short kurta for casual days. Breathable cotton.',price:950,old:1300,img:'assets/kurta.jpg',tag:'BD Trending'},
- {id:32,name:'Gabardine Pant',desc:'Bangladesh trending gabardine formal pant. Office and outing ready.',price:1150,old:1500,img:'assets/cargo.jpg',tag:'BD Trending',filter:'grayscale(.8) brightness(.9)'},
- {id:33,name:'Half Sleeve Shirt',desc:'Bangladesh trending half-sleeve casual shirt for hot days.',price:750,old:990,img:'assets/shirt.jpg',tag:'BD Trending',filter:'hue-rotate(180deg) saturate(1.2)'},
+ {id:32,name:'Gabardine Pant',desc:'Bangladesh trending gabardine formal pant. Office and outing ready.',price:1150,old:1500,img:'assets/gabardine.jpg',tag:'BD Trending'},
+ {id:33,name:'Half Sleeve Shirt',desc:'Bangladesh trending half-sleeve casual shirt for hot days.',price:750,old:990,img:'assets/half-sleeve-shirt.jpg',tag:'BD Trending'},
  {id:34,name:'Formal Trouser',desc:'Bangladesh trending formal trouser, slim tapered fit.',price:1050,old:1400,img:'assets/black.jpg',tag:'BD Trending',filter:'brightness(1.2)'},
- {id:35,name:'Joggers Pant',desc:'Bangladesh trending joggers with elastic cuff. Daily comfort wear.',price:850,old:1150,img:'assets/cargo.jpg',tag:'BD Trending',filter:'hue-rotate(220deg) saturate(.9)'},
+ {id:35,name:'Joggers Pant',desc:'Bangladesh trending joggers with elastic cuff. Daily comfort wear.',price:850,old:1150,img:'assets/joggers.jpg',tag:'BD Trending'},
  {id:36,name:'Panjabi — White',desc:'Bangladesh trending white panjabi, classic and clean for any occasion.',price:1350,old:1800,img:'assets/panjabi-white.jpg',tag:'BD Trending'}
 ];
 var SIZES=[28,30,32,34,36];
+var TOP_IDS=[7,8,9,10,11,12,13,14,15,17,18,20,21,23,24,25,27,28,29,30,31,33,36];
+function sizesFor(p){return TOP_IDS.indexOf(p.id)>-1?['S','M','L','XL']:SIZES;}
 var selected={},cart=[];
 var grid=document.getElementById('products');
 PRODUCTS.forEach(function(p){
-  selected[p.id]=32;
+  selected[p.id]=TOP_IDS.indexOf(p.id)>-1?'M':32;
   var card=document.createElement('div');card.className='card reveal';
   card.innerHTML='<img src="'+p.img+'" alt="'+p.name+'" '+(p.filter?'style="filter:'+p.filter+'"':'')+'>'+
    '<div class="body"><span class="tag">'+p.tag+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+
    '<div class="price">৳'+p.price+'<s>৳'+p.old+'</s></div>'+
-   '<div class="sizes">'+SIZES.map(function(s){return '<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===32?'sel':'')+'">'+s+'</button>';}).join('')+'</div>'+
+   '<div class="sizes">'+sizesFor(p).map(function(s){return '<button data-p="'+p.id+'" data-s="'+s+'" class="'+(s===selected[p.id]?'sel':'')+'">'+s+'</button>';}).join('')+'</div>'+
    '<button class="add" data-add="'+p.id+'">Add to cart</button></div>';
   grid.appendChild(card);
 });
 grid.addEventListener('click',function(e){
   if(e.target.tagName!=='BUTTON'||!e.target.dataset.p)return;
-  var pid=e.target.dataset.p;selected[pid]=+e.target.dataset.s;
+  var pid=e.target.dataset.p;selected[pid]=isNaN(+e.target.dataset.s)?e.target.dataset.s:+e.target.dataset.s;
   e.target.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b===e.target);});
 });
 function addToCart(id){
@@ -501,7 +503,7 @@ renderCart();
   });
   // chatbot
   var ANSWERS={price:'Jeans er price ৳1190 theke ৳1440 porjonto. Shop section-e shob price deya ache!',
-    size:'Size ache 28, 30, 32, 34, 36. Size chart button-e tap korlei map paben..',
+    size:'Pant size 28-36, ar panjabi/shirt/hoodie size S, M, L, XL ache.',
     delivery:'Dhaka-r vitore 1-2 din, baire 2-4 din. Cash on delivery!.',
     order:'Product select kore Add to cart, tarpor Cart theke Order on Messenger tap korun. Ami order confirm kore dibo!.'};
   var QUESTIONS={price:'Price koto?',size:'Size ki ki ache?',delivery:'Delivery kivabe?',order:'Order korbo'};
@@ -525,13 +527,13 @@ renderCart();
     document.getElementById('dStars').innerHTML='<i class="fa-solid fa-star"></i>'.repeat(5)+' '+(4.6+(id%4)*0.1).toFixed(1)+' • In stock';
     document.getElementById('dDesc').textContent=p.desc;
     document.getElementById('dPrice').innerHTML='৳'+p.price+'<s>৳'+p.old+'</s>';
-    document.getElementById('dSizes').innerHTML=SIZES.map(function(s){
+    document.getElementById('dSizes').innerHTML=sizesFor(p).map(function(s){
       return '<button data-s="'+s+'" class="'+(s===selected[id]?'sel':'')+'">'+s+'</button>';}).join('');
     document.getElementById('detailModal').classList.add('open');
   }
   document.getElementById('dSizes').addEventListener('click',function(e){
     if(e.target.tagName!=='BUTTON')return;
-    selected[detailId]=+e.target.dataset.s;
+    selected[detailId]=isNaN(+e.target.dataset.s)?e.target.dataset.s:+e.target.dataset.s;
     this.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b===e.target);});
   });
   document.getElementById('dAdd').onclick=function(){
@@ -580,7 +582,7 @@ renderCart();
   function botReply(text){
     var q=text.toLowerCase();
     var hit=PRODUCTS.filter(function(p){return p.name.toLowerCase().split(' ').some(function(w){return w.length>3&&q.indexOf(w)>-1;});});
-    if(hit.length)return hit.slice(0,3).map(function(p){return ''+p.name+' — ৳'+p.price+' (size 28-36 available)';}).join('<br>')+'<br>Order korte product-e click kore Add to cart korun!';
+    if(hit.length)return hit.slice(0,3).map(function(p){return ''+p.name+' — ৳'+p.price+' (sizes available)';}).join('<br>')+'<br>Order korte product-e click kore Add to cart korun!';
     if(q.indexOf('price')>-1||q.indexOf('dam')>-1)return ANSWERS.price;
     if(q.indexOf('size')>-1)return ANSWERS.size;
     if(q.indexOf('deliver')>-1||q.indexOf('parcel')>-1)return ANSWERS.delivery;
