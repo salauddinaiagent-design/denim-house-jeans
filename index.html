@@ -266,6 +266,16 @@
   body.dark .toolbar{background:rgba(15,23,42,.92)}
   .stars{color:#f59e0b;font-size:.88rem;font-weight:700}
   @media(max-width:640px){#products{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}.card .body{padding:14px}.hero{padding:36px 0 24px}}
+
+  /* wow pack */
+  .hero h1{background:linear-gradient(90deg,var(--navy),var(--blue),#7c3aed,var(--navy));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradmove 6s ease infinite}
+  @keyframes gradmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  #cursorGlow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(37,99,235,.16),transparent 65%);transform:translate(-50%,-50%);z-index:1;mix-blend-mode:multiply}
+  .card{transform-style:preserve-3d;will-change:transform}
+  .bigmarquee{overflow:hidden;padding:26px 0;border-top:1px solid #eef2f7;border-bottom:1px solid #eef2f7}
+  .bigmarquee div{display:inline-block;white-space:nowrap;font-weight:900;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px var(--navy);opacity:.35;animation:marq 26s linear infinite}
+  .toast{animation:pop .35s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes pop{from{transform:translateY(16px) scale(.96);opacity:0}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -301,6 +311,7 @@
   </div></div>
 
   <section style="padding-bottom:0">
+    <div class="bigmarquee"><div>DENIM HOUSE • PREMIUM JEANS • BD TRENDING • DENIM HOUSE • PREMIUM JEANS • BD TRENDING •&nbsp;</div></div>
     <div class="newsletter reveal" style="background:linear-gradient(120deg,#0c2d4d,#1d6ff2,#38bdf8)">
       <h2><i class="fa-solid fa-snowflake"></i> Winter Offer</h2>
       <p>Hoodies &amp; puffer jackets up to 30% off — cash on delivery, easy size exchange.</p>
@@ -715,6 +726,14 @@ addEventListener('scroll',function(){document.body.classList.toggle('scrolled',s
  var h=document.querySelector('.hero-img img');if(h&&scrollY<700){h.style.transform='translateY('+(scrollY*.06)+'px) scale(1.05)';}},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+
+<script>
+(function(){var g=document.createElement('div');g.id='cursorGlow';document.body.appendChild(g);
+addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';},{passive:true});
+document.querySelectorAll('#products .card').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-8px)';});
+ c.addEventListener('pointerleave',function(){c.style.transform='';});});})();
 </script>
 </body>
 </html>
